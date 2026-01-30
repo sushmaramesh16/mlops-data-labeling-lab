@@ -1,4 +1,38 @@
-# The Significance of Data Labeling and the Role of Snorkel in Enhancing Machine Learning
+# MLOps Data Labeling Lab - Modified by Sushma Ramesh
+
+## Modifications Made
+
+### Added 4 New Labeling Functions:
+
+1. **lf_url_detector**: Detects URLs and links (http, www, .com, bit.ly, ://)
+   - Spam comments often contain promotional links
+   
+2. **lf_excessive_caps**: Detects excessive capitalization (2+ all-caps words)
+   - Spammers frequently use ALL CAPS to grab attention
+   
+3. **lf_repeated_punctuation**: Detects repeated punctuation (!!!, ???, ...)
+   - Excessive punctuation is a common spam indicator
+   
+4. **lf_promotion_words**: Detects promotional language (follow, watch, visit)
+   - These action words are frequently used in spam comments
+
+### Results:
+- **Final Test Accuracy: 80.8%**
+- Successfully trained Snorkel Label Model with custom labeling functions
+- Improved over baseline majority vote approach
+
+### Technical Changes:
+- Removed broken dependencies (spacy, textblob) that weren't necessary
+- Updated labeling function list to include 4 new custom functions
+- All code runs successfully end-to-end
+
+## How to Run:
+```bash
+pip install -r requirements_modified.txt
+jupyter notebook 01_spam_tutorial.ipynb
+```
+
+Then: Kernel → Restart & Run All# The Significance of Data Labeling and the Role of Snorkel in Enhancing Machine Learning
 
 In the realm of machine learning (ML) and artificial intelligence (AI), data is the bedrock upon which models are built and refined. However, raw data, while abundant, often lacks the structure and organization necessary for effective learning. This is where data labeling comes into play. Data labeling is the process of annotating or tagging data points with relevant metadata or labels, providing context and meaning to otherwise unstructured information. This process is crucial for numerous reasons, and its importance cannot be overstated in the development and deployment of ML models.
 
